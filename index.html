@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank | Banking Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🏦 SecureBank</h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+    <a href="#customers">👥 Customers</a>
+    <a href="#addCustomer">➕ Add Customer</a>
+
+    <div class="sidebar-bottom">
+        <p>Bank Management System</p>
+        <small>© 2026 SecureBank</small>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>Banking Dashboard</h1>
+            <p>Welcome back! Manage your banking operations.</p>
+        </div>
+
+        <div class="admin">
+            👤 <span>Administrator</span>
+        </div>
+    </header>
+
+    <!-- WELCOME BANNER -->
+    <section class="welcome-banner">
+        <div class="welcome-text">
+            <span>WELCOME TO SECUREBANK</span>
+
+            <h2>Banking Made Simple & Secure.</h2>
+
+            <p>
+                Manage customer information, monitor accounts and
+                organize banking records easily in one place.
+            </p>
+
+            <a href="#addCustomer" class="welcome-btn">
+                + Add New Customer
+            </a>
+        </div>
+
+        <div class="welcome-icon">🏦</div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+
+        <div class="section-heading">
+            <h2>Overview</h2>
+            <p>Your banking statistics at a glance</p>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card blue-card">
+                <div class="stat-top">
+                    <span>Total Customers</span>
+                    <div class="stat-icon">👥</div>
+                </div>
+
+                <h2 id="totalCustomers">0</h2>
+                <p>Registered customers</p>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-top">
+                    <span>Active Accounts</span>
+                    <div class="stat-icon">✓</div>
+                </div>
+
+                <h2 id="activeAccounts">0</h2>
+                <p>Currently active accounts</p>
+            </div>
+
+            <div class="stat-card purple-card">
+                <div class="stat-top">
+                    <span>Total Balance</span>
+                    <div class="stat-icon">₹</div>
+                </div>
+
+                <h2 id="totalBalance">₹0.00</h2>
+                <p>Combined customer balance</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ADD CUSTOMER FORM -->
+    <section class="form-section" id="addCustomer">
+
+        <div class="section-heading">
+            <h2 id="formTitle">Add New Customer</h2>
+            <p>Enter customer information to create an account</p>
+        </div>
+
+        <form id="customerForm">
+
+            <input type="hidden" id="editIndex">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Customer Full Name *</label>
+                    <input type="text" id="name"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Number *</label>
+                    <input type="text" id="account"
+                           placeholder="Enter account number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="phone"
+                           placeholder="10-digit mobile number"
+                           pattern="[0-9]{10}"
+                           maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth *</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Type *</label>
+                    <select id="accountType" required>
+                        <option value="">Select Account Type</option>
+                        <option value="Savings">Savings</option>
+                        <option value="Current">Current</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Fixed Deposit">Fixed Deposit</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Initial Balance (₹) *</label>
+                    <input type="number" id="balance"
+                           min="0" step="0.01"
+                           placeholder="Enter balance" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Residential Address *</label>
+                    <textarea id="address"
+                              placeholder="Enter complete address"
+                              rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Status</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit" id="submitBtn">
+                    + Add Customer
+                </button>
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="resetForm()">
+                    Clear Form
+                </button>
+
+            </div>
+        </form>
+    </section>
+
+    <!-- CUSTOMER TABLE -->
+    <section class="table-section" id="customers">
+
+        <div class="table-heading">
+
+            <div>
+                <h2>Customer Details</h2>
+                <p>View, update and manage customer records</p>
+            </div>
+
+            <input type="search"
+                   id="searchInput"
+                   placeholder="🔍 Search customer...">
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Account No.</th>
+                        <th>Customer Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Account Type</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerTable"></tbody>
+            </table>
+
+        </div>
+
+        <p id="emptyMessage">
+            No customer records found. Add your first customer!
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 SecureBank | Banking Management System
+        <p>Designed for customer record management</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
